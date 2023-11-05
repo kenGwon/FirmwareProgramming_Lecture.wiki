@@ -1,5 +1,3 @@
-< kenGwon's velog: [원본글](https://velog.io/@kgh9959/MCU-DHT11-%EC%98%A8%EC%8A%B5%EB%8F%84-%EC%84%BC%EC%84%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%86%A1-%EC%98%A4%EC%8B%A4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84-%EA%B2%80%EC%A6%9D) >
-
 ## 목표
 > 브레드보드를 통해 DHT11 온습도 센서를 STM32F429ZI 보드에 연결하고, 해당 센서가 MCU로 보내오는 데이터의 파형을 오실로스코프로 관측하는 것 
 
