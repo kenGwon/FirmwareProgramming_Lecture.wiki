@@ -1,32 +1,46 @@
+< kenGwon's velog: [원본글](https://velog.io/@kgh9959/MCU-DHT11-%EC%98%A8%EC%8A%B5%EB%8F%84-%EC%84%BC%EC%84%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%86%A1-%EC%98%A4%EC%8B%A4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84-%EA%B2%80%EC%A6%9D) >
+
 ## 목표
 > 브레드보드를 통해 DHT11 온습도 센서를 STM32F429ZI 보드에 연결하고, 해당 센서가 MCU로 보내오는 데이터의 파형을 오실로스코프로 관측하는 것 
 
 
 ## DHT11의 데이터 전송
 DHT11 제조사에서 배부한 데이터시트를 확인해보면, DHT11과 MCU가 연결되는 블럭다이어그램은 다음과 같다.
+
 ![](https://velog.velcdn.com/images/kgh9959/post/d1a7ccd6-13f5-47c6-81f8-02d48f20d9d2/image.png)
 (출처: DHT11 Data Sheet. 이하 동일)
 
 데이터 핀은 MCU와 직렬연결되어있으며 양방향 통신이 가능하다. 또한 데이터 회로는 풀업저항으로 구성되어 입력전압은 active low이다.
+
 ![](https://velog.velcdn.com/images/kgh9959/post/6ba71e4f-e644-4d79-919a-95cc7ba28b25/image.png)
+
 이어지는 데이터시트의 설명을 보면 한번의 데이터 송신은 40비트로 구성되며, 그 구성은 8비트의 습도데이터(정수부), 8비트의 습도데이터(소수부), 8비트의 온도데이터(정수부), 8비트의 온도데이터(소수부), 8비트의 체크섬 패리티 비트로 구성되어 있다고 적혀있다.
 
 
 ## DHT11의 0 1 구분법
 여기서 DHT11은 0과 1을 체크하는 방식에 대해 별도의 프로토콜을 가지고 있다. 보통은 전압이 Low면 0로, High면 1로 간주하는 것이 일반적이지만, DHT11은 High전압이 인가된 시간의 길이를 기준으로 0과 1을 구분한다. 자세한 내용은 다음 DataSheet의 내용에 나와있다.
+
 ![](https://velog.velcdn.com/images/kgh9959/post/cace5d2f-cc79-4e05-8eb8-36a3c223cdfd/image.png)
+
 High 전압이 26~28us(마이크로 세컨드)동안 유지되면 데이터 0을 보낸 것으로 본다. 
+
 ![](https://velog.velcdn.com/images/kgh9959/post/d19019b7-52c2-4304-a394-212250cef5c2/image.png)
+
 High 전압이 70us(마이크로 세컨드)동안 유지되면 데이터 1을 보낸 것으로 본다.
 
 
 ## 오실로스코프
 
 온습도 센서가 MCU로 보내오고 있는 온도 습도 데이터 값을 ComPort Master 프로그램을 통해 확인하면 1초마다 [Wet], [Tmp] 값을 확인할 수 있다. 
+
 ![](https://velog.velcdn.com/images/kgh9959/post/68f8fd31-14d5-474a-953f-71b99944c458/image.png)
+
 회로구성은 다음과 같다.
+
 ![](https://velog.velcdn.com/images/kgh9959/post/7d5e7d92-9531-4822-9500-8defa365cb1a/image.jpg)
+
 그러면 이제 DHT11이 MCU로 송신하는 데이터가 정말 데이터 시트에 정의된 형태의 전기적 신호로 MCU에 들어가고 있는지 오실로 스코프를 통해 확인해보자. 아래는 해당 신호를 수기 분석한 그림이다.
+
 ![](https://velog.velcdn.com/images/kgh9959/post/9c551199-e7c4-402e-9247-f16d965226a3/image.jpg)
 
 정말 한번의 Complete Data Transmission마다 Data Sheet에 적힌 형태 그대로 40비트의 데이터를 표현하는 전기적 신호가 MCU로 흘러 들어간 것을 눈으로 확인할 수 있다.
